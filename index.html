@@ -3,33 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Syllabus Library</title>
+<title>Syllabus Library | Softstacks Technologies Pvt. Ltd.</title>
 <style>
-:root{--bg:#f7f6f3;--card:#fff;--text:#1f1e1b;--muted:#6b6a65;--line:#e3e1db;--accent:#2f5bd8;--accent-t:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#171716;--card:#22221f;--text:#efede8;--muted:#a09e97;--line:#35342f;--accent:#7a9bff;--accent-t:#10131c}}
+:root{--navy:#10253a;--teal:#2f7a85;--text:#1b2733;--muted:#5f6f7e;--line:#dce3ea;--bg:#f0f4f8}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:640px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:24px;margin:8px 0 4px}
-.sub{color:var(--muted);margin:0 0 18px}
-.card{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-.badge{flex:none;width:44px;height:44px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 "Liberation Sans",Helvetica,Arial,sans-serif}
+header{background:var(--navy);color:#fff;text-align:center;padding:36px 16px 34px}
+.brand{font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#aebccb;margin-top:8px}
+h1{font-size:28px;line-height:1.2;margin:30px 0 0;text-transform:uppercase}
+.rule{width:90px;height:3px;background:var(--teal);margin:18px auto 14px}
+.sub{color:#d3dde7;margin:0;font-size:15px}
+.wrap{max-width:640px;margin:0 auto;padding:22px 16px 40px}
+.card{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:14px;margin-bottom:12px}
+.badge{flex:none;width:44px;height:44px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--teal)}
 .info{flex:1;min-width:0}
-.name{font-weight:600;overflow-wrap:anywhere}
+.name{font-weight:700;overflow-wrap:anywhere}
 .meta{font-size:13px;color:var(--muted)}
-.btn{border-radius:10px;padding:10px 14px;font-weight:600;background:var(--accent);color:var(--accent-t);text-decoration:none}
-input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;margin-bottom:12px}
-.empty{text-align:center;color:var(--muted);padding:28px 8px}
+.btn{border-radius:8px;padding:10px 14px;font-weight:700;background:var(--navy);color:#fff;text-decoration:none}
+.btn:hover{background:var(--teal)}
+input{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--text);font:inherit;margin-bottom:14px}
+.empty{text-align:center;color:var(--muted);background:#fff;border-radius:10px;padding:28px 8px}
+footer{background:var(--navy);color:#aebccb;text-align:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:18px 12px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <!-- Change the title and text below to your institute's name -->
+<header>
+  <div class="brand">Softstacks Technologies Pvt. Ltd.</div>
+  <div class="tag">Vision Beyond Limits</div>
   <h1>Syllabus Library</h1>
+  <div class="rule"></div>
   <p class="sub">Find your course syllabus and tap Download.</p>
+</header>
+<div class="wrap">
   <input id="q" type="search" placeholder="Search syllabus…" hidden>
   <div id="list"></div>
 </div>
+<footer>Softstacks Technologies Pvt. Ltd. | Vision Beyond Limits</footer>
 <script>
 const list = document.getElementById('list'), q = document.getElementById('q');
 let files = [];
