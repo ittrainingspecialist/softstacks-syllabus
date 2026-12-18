@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllabus Library</title>
+<style>
+:root{--bg:#f7f6f3;--card:#fff;--text:#1f1e1b;--muted:#6b6a65;--line:#e3e1db;--accent:#2f5bd8;--accent-t:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#171716;--card:#22221f;--text:#efede8;--muted:#a09e97;--line:#35342f;--accent:#7a9bff;--accent-t:#10131c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:24px;margin:8px 0 4px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.badge{flex:none;width:44px;height:44px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted)}
+.info{flex:1;min-width:0}
+.name{font-weight:600;overflow-wrap:anywhere}
+.meta{font-size:13px;color:var(--muted)}
+.btn{border-radius:10px;padding:10px 14px;font-weight:600;background:var(--accent);color:var(--accent-t);text-decoration:none}
+input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;margin-bottom:12px}
+.empty{text-align:center;color:var(--muted);padding:28px 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- Change the title and text below to your institute's name -->
+  <h1>Syllabus Library</h1>
+  <p class="sub">Find your course syllabus and tap Download.</p>
+  <input id="q" type="search" placeholder="Search syllabus…" hidden>
+  <div id="list"></div>
+</div>
+<script>
+const list = document.getElementById('list'), q = document.getElementById('q');
+let files = [];
+const fmt = (n) => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+
+function render() {
+  list.textContent = '';
+  const s = q.value.toLowerCase();
+  const items = files.filter((f) => f.title.toLowerCase().includes(s));
+  if (!items.length) { list.append(el('div', 'empty', files.length ? 'No match found.' : 'No syllabus uploaded yet.')); return; }
+  for (const f of items) {
+    const c = el('div', 'card');
+    const i = el('div', 'info'); i.append(el('div', 'name', f.title), el('div', 'meta', fmt(f.size)));
+    const a = el('a', 'btn', 'Download');
+    a.href = 'syllabus/' + encodeURIComponent(f.file); a.download = f.file;
+    c.append(el('div', 'badge', f.ext.toUpperCase()), i, a);
+    list.append(c);
+  }
+}
+
+fetch('files.json').then((r) => r.json()).catch(() => []).then((d) => {
+  files = d; q.hidden = files.length <= 5; render();
+});
+q.oninput = render;
+</script>
+</body>
+</html>
